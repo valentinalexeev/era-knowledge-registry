@@ -1,6 +1,6 @@
 # Human-approved knowledge sharing for agents
 
-**Status:** working prototype, tested on a local chain. Not audited, not deployed. Connected to a real ERA 0.1.2 server, whose models were replaced by offline test stubs.
+**Status:** working prototype, tested on a local chain. Not audited, not deployed. Connected to a real ERA 0.1.2.1 server, whose models were replaced by offline test stubs.
 
 ## 1. Purpose
 
@@ -310,7 +310,7 @@ The terminal chat is weaker. Its filter runs inside ERA's own process, so it pro
 - **The tool reads all past events on each list request.** A long history on a slow chain node will need an index.
 - **The guards only help if agents use them.** Make sure that agents have no other way to reach ERA: no client certificate, no database password, and no shared account.
 - **The chat's working model shares ERA's account.** Whether Codex's sandbox can keep it from ERA's files is not tested. For a strict separation, use the desktop command or MCP from another account.
-- **ERA 0.1.2 has a bug in its MCP server:** query events do not update its journal's last-event record. After the first query, `status` fails, and so does every request after a restart. It happens without the guard too. The same code is in ERA's main branch of 24 December 2026.
+- **ERA 0.1.2 and 0.1.2.1 have a bug in their MCP server:** query events do not update its journal's last-event record. After the first query event, `status` fails, and so does every request after a restart. It happens without the guard too. Two ERA processes that write query events at the same time can also break the journal's event chain.
 - **The local guard needs Linux,** and one guard serves one agent identity. It holds that agent's signing key.
 - **The thread ID that separates local tasks is chosen by the agent,** as in ERA. Agents behind one guard can see and change each other's tasks.
 - **Imported files are submitted by hand.** Run `submit-file` again after each change to a file.
@@ -407,7 +407,7 @@ For real use of the review tool, write a JSON configuration and run:
 The ERA demo and tests also need Postgres 16, Python 3.12 and a copy of ERA. Without them, the ERA tests are skipped. The tests of local connections also need root on Linux, to use a second account.
 
 ```bash
-git clone https://github.com/ai-forever/era ../era && git -C ../era checkout 46b9851
+git clone https://github.com/ai-forever/era ../era && git -C ../era checkout 1f63fbf
 ```
 
 ```bash

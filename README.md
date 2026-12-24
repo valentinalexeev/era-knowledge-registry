@@ -62,7 +62,7 @@ forge test
 .venv/bin/python -m pytest
 ```
 
-Tests that need ERA are skipped until you [set it up](DESIGN.md#era). They were last run against ERA 0.1.2, commit `46b9851`.
+Tests that need ERA are skipped until you [set it up](DESIGN.md#era). They were last run against ERA 0.1.2.1, commit `1f63fbf`.
 
 ## Learn more
 

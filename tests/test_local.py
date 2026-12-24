@@ -100,7 +100,7 @@ def test_mcp_shows_only_approved_items_of_an_imported_file(net, postgres):
     era.start_guard(*bodies)
     deadline = time.time() + 900
     try:
-        # One connection for everything: ERA 0.1.2 cannot open its MCP journal a second time.
+        # One connection for everything: ERA 0.1.2.1 and earlier cannot open their MCP journal a second time.
         with era.mcp() as (start, tools, call):
             assert start["result"]["serverInfo"]["name"] == "era-approved"
             assert [t["name"] for t in tools["result"]["tools"]] == ["era_session"]

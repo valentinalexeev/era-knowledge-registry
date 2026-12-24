@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill review</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <strong>Skill review</strong>
+  <span id="account"></span>
+  <button id="connect" type="button">Connect wallet</button>
+</header>
+<p id="message" role="alert" hidden></p>
+<main>
+  <nav aria-label="Skills">
+    <div class="row"><h2>Waiting</h2><button id="refresh" type="button" class="quiet">Refresh</button></div>
+    <ul id="queue"></ul>
+    <h2 id="approved-title">Approved skills</h2>
+    <ul id="approved" aria-labelledby="approved-title"></ul>
+  </nav>
+  <article id="skill" tabindex="-1"><p class="muted">Connect your wallet to see the skills that wait for a decision.</p></article>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+out/
+cache/
+lib/
+.venv
+__pycache__/
+.pytest_cache/
+
+# Settings and secrets of a real installation
+*.key
+*.sqlite
+/*.json

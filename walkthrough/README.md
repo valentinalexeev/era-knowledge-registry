@@ -1,6 +1,6 @@
 # Walkthrough video
 
-`walkthrough.mp4` explains the concept in four and a half minutes, with narration and subtitles: first what ERA is and who does what, then a useful skill and a malicious one from start to end. `walkthrough.srt` holds the same subtitles as a file.
+[The video](https://github.com/valentinalexeev/era-knowledge-registry/releases/tag/walkthrough-v1) explains the concept in four and a half minutes, with narration and subtitles: first what ERA is and who does what, then a useful skill and a malicious one from start to end. `walkthrough.srt` holds the same subtitles as a file.
 
 | In the video | |
 |---|---|
@@ -33,5 +33,7 @@ First do the set-up in the [main README](../README.md#try-it) and the one for [E
    ```
 
 With `REHEARSE=1` in front, it runs the same story in under a minute and saves one picture per line instead of a film.
+
+Attach a new video to a GitHub release and update the link in the main README. Do not commit it: every version would stay in the history.
 
 `record.js` holds the story. Each line of narration starts together with its actions, so new words stay in step with the picture.

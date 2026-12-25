@@ -14,6 +14,8 @@
 
 ![The review tool shows a skill's exact text. Hidden characters are made visible, and the Approve button is disabled.](docs/review-tool.png)
 
+**[Watch the walkthrough](https://github.com/valentinalexeev/era-knowledge-registry/releases/download/walkthrough-v1/walkthrough_1.mp4)** (4:35, with narration and subtitles). It explains ERA and the roles, then follows a useful skill and a malicious one. [How it was made](walkthrough/README.md).
+
 ## Try it
 
 You need Python 3.13, [Foundry](https://getfoundry.sh) 1.5 and Git. ERA is not needed for this part.

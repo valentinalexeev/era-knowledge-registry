@@ -9,3 +9,6 @@ __pycache__/
 *.key
 *.sqlite
 /*.json
+
+# Videos belong in GitHub releases
+*.mp4

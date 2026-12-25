@@ -14,7 +14,9 @@
 
 ![The review tool shows a skill's exact text. Hidden characters are made visible, and the Approve button is disabled.](docs/review-tool.png)
 
-**[Watch the walkthrough](https://github.com/valentinalexeev/era-knowledge-registry/releases/download/walkthrough-v1/walkthrough.mp4)** (4:35, with narration and subtitles). It explains ERA and the roles, then follows a useful skill and a malicious one. [How it was made](walkthrough/README.md).
+Here is the walkthrough on the ERA and the knowledge registry extension (generated).
+
+https://github.com/user-attachments/assets/0e4458f0-9aaa-4c42-9740-6105e9a8aa77
 
 ## Try it
 

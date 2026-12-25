@@ -1,13 +1,13 @@
 # Walkthrough video
 
-`walkthrough.mp4` explains the concept in four minutes, with narration and subtitles: first what ERA is and who does what, then one skill from start to end. `walkthrough.srt` holds the same subtitles as a file.
+`walkthrough.mp4` explains the concept in four and a half minutes, with narration and subtitles: first what ERA is and who does what, then a useful skill and a malicious one from start to end. `walkthrough.srt` holds the same subtitles as a file.
 
 | In the video | |
 |---|---|
 | Real | ERA's server in its default mode, the gate, the contract, the encryption, the key service, the guard and the review tool, on a local test chain |
 | Simulated | Every AI model (the two agents, ERA's own, the AI reviewers) and the wallet. The voice is synthetic |
 
-Agent B's model is a small function: it counts 31 crates only if the approved text reached it, and 40 otherwise. The recording stops with an error if the system does not refuse or allow Agent B as the story says.
+Agent B's model is a small function. It counts 31 crates only if the approved text reached it, and 40 otherwise. It would send the customer list if the malicious text reached it, and the striped "what if" scene shows that case. The recording stops with an error if the system does not refuse or allow Agent B as the story says.
 
 ## Record it again
 

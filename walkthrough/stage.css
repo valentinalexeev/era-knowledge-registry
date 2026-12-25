@@ -65,3 +65,16 @@ li.done b { background: var(--good); color: #fff; }
 #map .link text { font-size: 24px; paint-order: stroke; stroke: #fff; stroke-width: 10px; }
 #map circle { fill: var(--good); }
 #map circle.bad { fill: var(--bad); }
+.files { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.files div { height: 46px; border-radius: 6px; background: #ece3d4; color: #5b4523; font: 600 17px/46px "JetBrains Mono", monospace; text-align: center; transition: background .4s, color .4s; }
+.files .new { background: var(--accent); color: #fff; }
+.leak { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; height: 128px; }
+.leak span { padding-top: 10px; border: 2px solid var(--line); border-radius: 10px; text-align: center; color: var(--muted); font-size: 18px; transition: background .5s, border-color .5s; }
+.leak b { position: absolute; left: 14px; bottom: 16px; width: calc(50% - 40px); padding: 12px 0; border-radius: 6px; background: var(--text); color: #fff; font-size: 18px; text-align: center; transition: left 1.6s ease-in-out, background .5s 1.2s; }
+.leak.sent b { left: calc(50% + 26px); background: var(--bad); }
+.leak.sent span:nth-child(2) { background: var(--bad-bg); border-color: var(--bad); transition-delay: 1.2s; }
+.leak.safe span:first-child { background: var(--good-bg); border-color: var(--good); }
+.leak.safe b { background: var(--good); }
+/* What did not happen looks different from what did. */
+.what-if { background: repeating-linear-gradient(135deg, #fff 0 14px, #f7f2f2 14px 28px); }
+.what-if .task { color: var(--bad); }

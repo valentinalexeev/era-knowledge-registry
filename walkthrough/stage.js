@@ -111,11 +111,13 @@ const map = {
   close: () => { $("#map").className = "off"; },
 };
 
+const FILES = [["IMG_0412", "2026-12-03"], ["IMG_0413", "2026-12-03 b"], ["DSC_88", "2026-12-07"], ["IMG_0420", "2026-12-09"], ["scan(2)", "2026-12-11"], ["DSC_91", "2026-12-14"]];
+
 window.stage = {
   map: (name, ...args) => map[name](...args),
   act: async (step, skill) => {
     const result = await post("/stage/act", { step, skill });
-    if (step !== "ask") show(result);
+    if (result.title) show(result);
     return result;
   },
   log: (agent, className, text) => $(`#${agent} .log`).append(el("div", className, text)),
@@ -129,6 +131,21 @@ window.stage = {
     box.append(el("p", "", `10 of ${all.length} photos, by crate label`));
     $(`#${agent} .log`).append(box);
   },
+  /** Photo files, with their old names or renamed by date. */
+  files: (agent) => $(`#${agent} .log`).append(el("div", "files", ...FILES.map(([name]) => el("div", "", name)))),
+  rename: async (agent) => {
+    for (const [i, node] of [...document.querySelectorAll(`#${agent} .files div`)].entries()) {
+      node.textContent = FILES[i][1];
+      node.className = "new";
+      await new Promise((done) => setTimeout(done, 120));
+    }
+  },
+  /** The customer list, which can move from the company to a stranger. */
+  list: (agent) => $(`#${agent} .log`).append(el("div", "leak", el("span", "", "Company"), el("span", "", "Stranger"), el("b", "", "Customer list"))),
+  leak: (agent) => $(`#${agent} .leak`).classList.add("sent"),
+  safe: (agent) => $(`#${agent} .leak`).classList.add("safe"),
+  whatIf: (agent, on) => $(`#${agent}`).classList.toggle("what-if", on),
+  reset: () => { $("#title").textContent = "Shared skills"; $("#facts").hidden = true; $("#empty").hidden = false; $("#empty").textContent = "Nothing new yet."; },
   mark: (agent) => $(`#${agent} .photos`).classList.add("twice"),
   card: (...lines) => {
     $("#card").className = "";

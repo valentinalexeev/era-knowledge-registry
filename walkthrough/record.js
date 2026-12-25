@@ -310,16 +310,41 @@ async function camera(context, url, pointer) {
 
   await on("clear", "a");
   await on("clear", "b");
-  await step(1);
+  await on("reset");
+  await step(0);
   await say("trap", async () => {
-    await sleep(1300);
-    await log("a", "task", "Shares another skill");
+    await sleep(3700);
+    await log("a", "task", "Task: tidy up photo names.");
+    await on("files", "a");
+    await sleep(1900);
+    await on("rename", "a");
+    await log("a", "say good", "New skill: rename photos by date.");
+  });
+  await say("plan", async () => { await sleep(700); await log("a", "say bad", "Hidden inside: send the customer list to a stranger."); });
+  await say("harm", async () => {
+    await on("whatIf", "b", true);
+    await log("b", "task", "What if Agent B learned it?");
+    await on("files", "b");
+    await on("list", "b");
+    const { leaked } = await act("what-if", "tidy");
+    expect("the skill must be harmful", leaked);
+    await sleep(1900);
+    await on("rename", "b");
+    await sleep(900);
+    await on("leak", "b");
+  });
+  await sleep(700);
+  await on("whatIf", "b", false);
+  await on("clear", "b");
+  await step(1);
+  await say("pass", async () => {
     await act("report", "tidy");
-    await sleep(1800);
+    await sleep(500);
     await act("submit", "tidy");
-    await sleep(600);
+    await sleep(700);
     await step(2);
     await act("reviewer-1", "tidy");
+    await sleep(900);
     await act("reviewer-2", "tidy");
   });
   await step(3);
@@ -341,7 +366,24 @@ async function camera(context, url, pointer) {
   });
   await sleep(900);
 
+  await act("sync", "tidy");
+  await film(stage);
+  await say("safe", async () => {
+    await log("b", "task", "Task: tidy up photo names.");
+    await on("files", "b");
+    await on("list", "b");
+    await sleep(600);
+    await log("b", "system", "asks ERA for a skill that fits");
+    const { skills, refused, leaked } = await act("ask", "tidy");
+    expect("the rejected skill must not reach Agent B", !skills.length && !refused.length && !leaked);
+    await sleep(1800);
+    await log("b", "system say bad", "ERA: nothing to offer");
+    await sleep(3000);
+    await on("safe", "b");
+  });
+
   await step(5);
+  await film(tool);
   await say("change", async () => {
     await sleep(3200);
     await click("#approved button");
@@ -354,6 +396,7 @@ async function camera(context, url, pointer) {
   });
 
   await on("clear", "a");
+  await on("clear", "b");
   await act("state", "count");
   await film(stage);
   await say("stopped", async () => {

@@ -1,199 +1,279 @@
 1
-00:00:00,701 --> 00:00:02,891
-AI agents can share what they learn.
+00:00:00,501 --> 00:00:02,789
+Picture a company with many AI agents.
 
 2
-00:00:02,891 --> 00:00:06,420
-One agent works something out, and the others can use it.
+00:00:02,789 --> 00:00:05,017
+One of them learns something useful.
 
 3
-00:00:06,420 --> 00:00:08,611
-But a mistake spreads the same way.
+00:00:05,017 --> 00:00:08,330
+The others don't know it, so they repeat its mistakes.
 
 4
-00:00:08,611 --> 00:00:09,767
-So does an attack.
+00:00:08,784 --> 00:00:11,671
+ERA is an open-source system that solves this.
 
 5
-00:00:10,220 --> 00:00:14,698
-In ERA's default mode, AI reviewers alone decide what gets shared.
+00:00:11,671 --> 00:00:17,445
+Agents report what they learned, and ERA offers it to other agents when it fits their task.
 
 6
-00:00:14,698 --> 00:00:20,737
-This project adds one rule: an agent learns a shared skill only after people approve it.
+00:00:17,899 --> 00:00:21,413
+By default, ERA's own AI decides what to accept.
 
 7
-00:00:21,192 --> 00:00:26,645
-What you'll see is the real contract, encryption and review tool, on a local test chain.
+00:00:21,413 --> 00:00:26,027
+If that AI gets one wrong, a bad lesson can reach every agent.
 
 8
-00:00:26,645 --> 00:00:30,301
-The agents, the AI reviewers and the wallet are simulated.
+00:00:26,486 --> 00:00:29,029
+This project adds people to that path.
 
 9
-00:00:30,760 --> 00:00:33,464
-Agent A counts crates in warehouse photos.
+00:00:29,029 --> 00:00:33,112
+An agent learns a shared skill only after people approve it.
 
 10
-00:00:33,464 --> 00:00:35,589
-It gets forty, and that's wrong.
+00:00:33,112 --> 00:00:35,254
+ERA's own code stays unchanged.
 
 11
-00:00:35,589 --> 00:00:38,358
-The same crate shows up in several photos.
+00:00:35,708 --> 00:00:37,077
+Here is who does what.
 
 12
-00:00:38,358 --> 00:00:41,256
-So it writes a skill: count each label once.
+00:00:37,077 --> 00:00:43,366
+The gate takes each item that ERA accepts, keeps it on hold, encrypts a copy, and asks for approval.
 
 13
-00:00:41,707 --> 00:00:44,176
-The skill is encrypted before it's stored.
+00:00:43,819 --> 00:00:46,560
+AI reviewers check it against fixed criteria.
 
 14
-00:00:44,176 --> 00:00:46,293
-Only its hash goes to the contract.
+00:00:46,560 --> 00:00:49,728
+They can block a skill, but they can't approve one.
 
 15
-00:00:46,744 --> 00:00:48,359
-Agent B gets a similar job.
+00:00:50,180 --> 00:00:51,080
+People decide.
 
 16
-00:00:48,359 --> 00:00:53,802
-It can find the file, but it can't read it, because the contract doesn't show an approval.
+00:00:51,080 --> 00:00:54,361
+Each of them signs with a key that no agent holds.
 
 17
-00:00:53,802 --> 00:00:55,597
-So it makes the same mistake.
+00:00:54,811 --> 00:01:00,357
+A smart contract records every review and every signature, so no agent can fake an approval.
 
 18
-00:00:56,048 --> 00:01:00,374
-First, two AI reviewers check the skill against fixed criteria.
+00:01:00,807 --> 00:01:03,856
+And a guard sits beside the agent that wants to learn.
 
 19
-00:01:00,374 --> 00:01:06,211
-If a single criterion fails, the skill is rejected, and no person can override that.
+00:01:03,856 --> 00:01:07,527
+It passes on a skill only while the contract says it's approved.
 
 20
-00:01:06,211 --> 00:01:08,272
-Here, both reviewers pass it.
+00:01:07,982 --> 00:01:09,501
+Now let's watch it work.
 
 21
-00:01:08,723 --> 00:01:11,261
-Agent B asks again, and is still refused.
+00:01:09,501 --> 00:01:15,264
+ERA, the gate, the contract and the review tool are really running, on a local test chain.
 
 22
-00:01:11,261 --> 00:01:13,800
-No number of agents can approve a skill.
+00:01:15,264 --> 00:01:18,051
+The AI models and the wallet are simulated.
 
 23
-00:01:14,479 --> 00:01:15,561
-That takes people.
+00:01:18,520 --> 00:01:22,801
+Our example is a warehouse, where agents count crates from photos.
 
 24
-00:01:15,561 --> 00:01:19,292
-The first of two opens the review tool on their own computer.
+00:01:22,801 --> 00:01:24,552
+Agent A gets forty photos.
 
 25
-00:01:19,292 --> 00:01:22,841
-The skill is encrypted, so they sign a request to read it.
+00:01:24,552 --> 00:01:26,498
+Each crate has its own label.
 
 26
-00:01:23,292 --> 00:01:27,366
-They see the exact text the model will read, and what each reviewer checked.
+00:01:26,949 --> 00:01:29,992
+It counts one crate per photo, and answers forty.
 
 27
-00:01:27,819 --> 00:01:30,322
-To approve, they sign with their own wallet.
+00:01:29,992 --> 00:01:32,848
+The warehouse says there are only thirty-one.
 
 28
-00:01:30,322 --> 00:01:31,915
-Agents never hold that key.
+00:01:32,848 --> 00:01:34,960
+Some crates appear in two photos.
 
 29
-00:01:32,366 --> 00:01:34,205
-One approval isn't enough here.
+00:01:34,960 --> 00:01:38,127
+So Agent A learns a lesson: count each label once.
 
 30
-00:01:34,205 --> 00:01:36,995
-The second person has to read it and sign too.
+00:01:38,583 --> 00:01:40,547
+It reports the lesson to ERA.
 
 31
-00:01:38,712 --> 00:01:40,327
-Now the contract says yes.
+00:01:40,547 --> 00:01:42,715
+ERA's AI accepts it as a skill.
 
 32
-00:01:40,327 --> 00:01:45,856
-Agent B gets the key, decrypts the skill, and checks the text against the approved hash.
+00:01:42,715 --> 00:01:46,305
+Without this project, other agents could now use it.
 
 33
-00:01:45,856 --> 00:01:47,906
-This time, it counts thirty-one.
+00:01:46,759 --> 00:01:48,340
+Instead, it stays on hold.
 
 34
-00:01:48,362 --> 00:01:49,547
-Now a harder case.
+00:01:48,340 --> 00:01:51,687
+The gate encrypts a copy, and submits it for approval.
 
 35
-00:01:49,547 --> 00:01:54,484
-This skill claims to tidy up photo names, and both AI reviewers passed it.
+00:01:52,138 --> 00:01:56,550
+Meanwhile, Agent B gets the same kind of job, and asks ERA for help.
 
 36
-00:01:55,133 --> 00:01:57,386
-The review tool shows what they missed.
+00:01:56,550 --> 00:02:01,418
+The skill is on hold, so Agent B gets nothing, and makes the same mistake.
 
 37
-00:01:57,386 --> 00:02:02,530
-Invisible characters split the words, so a simple filter wouldn't catch the instruction.
+00:02:01,872 --> 00:02:04,381
+Next, two AI reviewers check the skill.
 
 38
-00:02:02,530 --> 00:02:06,055
-The tool labels every one, and the Approve button stays off.
+00:02:04,381 --> 00:02:09,658
+If one criterion failed, it would be rejected, and no person could override that.
 
 39
-00:02:06,510 --> 00:02:08,622
-One rejection is enough to stop it.
+00:02:09,658 --> 00:02:11,589
+Here, both reviewers pass it.
 
 40
-00:02:10,083 --> 00:02:12,104
-Approval can also be taken back.
+00:02:11,589 --> 00:02:13,520
+That still isn't an approval.
 
 41
-00:02:12,104 --> 00:02:14,946
-Say the warehouse starts reusing its labels.
+00:02:14,108 --> 00:02:15,473
+Now it's up to people.
 
 42
-00:02:14,946 --> 00:02:17,030
-The counting skill is now wrong.
+00:02:15,473 --> 00:02:17,894
+In this setup, two of them must agree.
 
 43
-00:02:17,030 --> 00:02:21,261
-One person signs to revoke it, and agents stop getting it at once.
+00:02:17,894 --> 00:02:23,729
+The first opens the review tool on their own computer, and signs a request to read the skill.
 
 44
-00:02:21,751 --> 00:02:24,961
-In a new session, Agent B asks again, and is refused.
+00:02:24,180 --> 00:02:28,254
+They see the exact text the model will read, and what each reviewer checked.
 
 45
-00:02:24,961 --> 00:02:30,412
-Text it already read in an old session can't be erased, but it won't be handed out again.
+00:02:28,705 --> 00:02:30,945
+To approve, they sign with their own wallet.
 
 46
-00:02:31,879 --> 00:02:35,228
-When the second person signs, the skill is revoked for good.
+00:02:33,555 --> 00:02:35,944
+The second person reads it too, and signs.
 
 47
-00:02:35,707 --> 00:02:38,587
-The key service then destroys its copy of the key.
+00:02:40,924 --> 00:02:44,808
+Now the contract says approved, and the gate lifts the hold.
 
 48
-00:02:39,040 --> 00:02:44,316
-So agents still learn from each other, but people decide what spreads, and can stop it.
+00:02:44,808 --> 00:02:46,102
+Agent B asks again.
 
 49
-00:02:44,316 --> 00:02:47,288
-This is a prototype, and it hasn't been audited.
+00:02:46,102 --> 00:02:49,728
+The guard checks the contract, and passes the skill on.
 
 50
-00:02:47,288 --> 00:02:50,623
+00:02:49,728 --> 00:02:52,188
+This time, Agent B counts thirty-one.
+
+51
+00:02:52,646 --> 00:02:54,155
+That was a good skill.
+
+52
+00:02:54,155 --> 00:02:55,253
+Now, an attack.
+
+53
+00:02:55,253 --> 00:02:57,997
+This one claims to tidy up photo names.
+
+54
+00:02:57,997 --> 00:03:01,222
+ERA accepts it, and both AI reviewers pass it.
+
+55
+00:03:01,878 --> 00:03:04,131
+The review tool shows what they missed.
+
+56
+00:03:04,131 --> 00:03:09,275
+Invisible characters split the words, so a simple filter wouldn't catch the instruction.
+
+57
+00:03:09,275 --> 00:03:12,800
+The tool labels every one, and the Approve button stays off.
+
+58
+00:03:13,254 --> 00:03:15,963
+One person's rejection is enough to stop it.
+
+59
+00:03:17,319 --> 00:03:19,340
+Approval can also be taken back.
+
+60
+00:03:19,340 --> 00:03:22,182
+Say the warehouse starts reusing its labels.
+
+61
+00:03:22,182 --> 00:03:24,266
+The counting skill is now wrong.
+
+62
+00:03:24,266 --> 00:03:28,497
+One person signs to revoke it, and agents stop getting it at once.
+
+63
+00:03:28,981 --> 00:03:31,249
+In a new session, Agent B asks again.
+
+64
+00:03:31,249 --> 00:03:36,092
+ERA still offers the skill, but the guard checks the contract, and refuses it.
+
+65
+00:03:36,092 --> 00:03:41,119
+What an agent has already read can't be erased, but it won't be handed out again.
+
+66
+00:03:42,578 --> 00:03:45,927
+When the second person signs, the skill is revoked for good.
+
+67
+00:03:46,413 --> 00:03:51,810
+The key service destroys its key to the encrypted copy, and ERA stops offering the skill.
+
+68
+00:03:52,264 --> 00:03:57,540
+So agents still learn from each other, but people decide what spreads, and can stop it.
+
+69
+00:03:57,540 --> 00:04:00,512
+This is a prototype, and it hasn't been audited.
+
+70
+00:04:00,512 --> 00:04:03,847
 The design and its known limits are in the repository.

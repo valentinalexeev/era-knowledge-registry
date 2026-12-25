@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Walkthrough stage</title>
+<link rel="stylesheet" href="/stage.css">
+</head>
+<body>
+<section id="card" class="off"><div id="card-body"></div></section>
+<section id="map"><h1></h1><svg viewBox="0 0 1920 1080"></svg></section>
+<header><strong>Knowledge Registry for ERA</strong><span>Real ERA, gate, contract and guard. Simulated AI models.</span></header>
+<main>
+  <article id="a"><h2>Agent A <small>learns something</small></h2><div class="log"></div></article>
+  <article id="skill">
+    <h2 id="title">Shared skills</h2>
+    <div id="empty">ERA has nothing yet.</div>
+    <div id="facts" hidden>
+      <h3>ERA</h3>
+      <p id="accepted">Accepted by ERA’s AI</p>
+      <p id="offered"></p>
+      <div id="registry" hidden>
+        <h3>Encrypted copy</h3>
+        <pre id="stored"></pre>
+        <h3>Contract</h3>
+        <ul>
+          <li id="reviews"><b></b><span>AI reviewers passed it</span></li>
+          <li id="humans"><b></b><span>people approved it</span></li>
+        </ul>
+        <div id="comments"></div>
+        <p id="verdict"></p>
+      </div>
+    </div>
+  </article>
+  <article id="b"><h2>Agent B <small>needs help</small></h2><div class="log"></div></article>
+</main>
+<script src="/stage.js"></script>
+</body>
+</html>

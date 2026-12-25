@@ -1,0 +1,9 @@
+#wallet { margin: 96px 24px auto auto; width: 400px; padding: 20px; border: 1px solid #1b1e21; border-radius: 10px; background: #1b1e21; color: #f3f4f5; }
+#wallet::backdrop { background: rgb(0 0 0 / .25); }
+#wallet p { margin: 0; color: #a9b1b9; font-size: 14px; }
+#wallet h2 { margin: 4px 0 12px; font-size: 20px; }
+#wallet dl { margin: 0 0 16px; }
+#wallet dt { color: #a9b1b9; font-size: 13px; }
+#wallet dd { margin: 0 0 8px; font: 13px/1.4 "JetBrains Mono", monospace; overflow-wrap: anywhere; }
+#wallet button { margin-right: 8px; background: none; border-color: #6b737b; color: inherit; }
+#wallet #wallet-sign { background: #7db4ee; border-color: #7db4ee; color: #10151a; }

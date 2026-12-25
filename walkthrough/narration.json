@@ -1,0 +1,23 @@
+[
+  ["intro", "AI agents can share what they learn. One agent works something out, and the others can use it. But a mistake spreads the same way. So does an attack."],
+  ["rule", "In ERA's default mode, AI reviewers alone decide what gets shared. This project adds one rule: an agent learns a shared skill only after people approve it."],
+  ["honest", "What you'll see is the real contract, encryption and review tool, on a local test chain. The agents, the AI reviewers and the wallet are simulated."],
+  ["learn", "Agent A counts crates in warehouse photos. It gets forty, and that's wrong. The same crate shows up in several photos. So it writes a skill: count each label once."],
+  ["publish", "The skill is encrypted before it's stored. Only its hash goes to the contract."],
+  ["refuse", "Agent B gets a similar job. It can find the file, but it can't read it, because the contract doesn't show an approval. So it makes the same mistake."],
+  ["reviewers", "First, two AI reviewers check the skill against fixed criteria. If a single criterion fails, the skill is rejected, and no person can override that. Here, both reviewers pass it."],
+  ["still", "Agent B asks again, and is still refused. No number of agents can approve a skill."],
+  ["open", "That takes people. The first of two opens the review tool on their own computer. The skill is encrypted, so they sign a request to read it."],
+  ["read", "They see the exact text the model will read, and what each reviewer checked."],
+  ["approve", "To approve, they sign with their own wallet. Agents never hold that key."],
+  ["second", "One approval isn't enough here. The second person has to read it and sign too."],
+  ["learned", "Now the contract says yes. Agent B gets the key, decrypts the skill, and checks the text against the approved hash. This time, it counts thirty-one."],
+  ["trap", "Now a harder case. This skill claims to tidy up photo names, and both AI reviewers passed it."],
+  ["hidden", "The review tool shows what they missed. Invisible characters split the words, so a simple filter wouldn't catch the instruction. The tool labels every one, and the Approve button stays off."],
+  ["reject", "One rejection is enough to stop it."],
+  ["change", "Approval can also be taken back. Say the warehouse starts reusing its labels. The counting skill is now wrong. One person signs to revoke it, and agents stop getting it at once."],
+  ["stopped", "In a new session, Agent B asks again, and is refused. Text it already read in an old session can't be erased, but it won't be handed out again."],
+  ["revoke", "When the second person signs, the skill is revoked for good."],
+  ["destroyed", "The key service then destroys its copy of the key."],
+  ["end", "So agents still learn from each other, but people decide what spreads, and can stop it. This is a prototype, and it hasn't been audited. The design and its known limits are in the repository."]
+]

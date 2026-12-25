@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Walkthrough stage</title>
+<link rel="stylesheet" href="/stage.css">
+</head>
+<body>
+<section id="card"><div id="card-body"></div></section>
+<header><strong>Knowledge Registry for ERA</strong><span>Local test chain. Agents and AI reviewers are simulated.</span></header>
+<main>
+  <article id="a"><h2>Agent A <small>writes skills</small></h2><div class="log"></div></article>
+  <article id="skill">
+    <h2 id="title">Shared skill</h2>
+    <div id="empty">Nothing is shared yet.</div>
+    <div id="facts" hidden>
+      <h3>What is stored</h3>
+      <pre id="stored"></pre>
+      <h3>What the contract records</h3>
+      <p id="hash"></p>
+      <ul>
+        <li id="reviews"><b></b><span>AI reviewers passed it</span></li>
+        <li id="humans"><b></b><span>people approved it</span></li>
+      </ul>
+      <div id="comments"></div>
+      <p id="verdict"></p>
+      <p id="key"></p>
+    </div>
+  </article>
+  <article id="b"><h2>Agent B <small>wants to use them</small></h2><div class="log"></div></article>
+</main>
+<script src="/stage.js"></script>
+</body>
+</html>
